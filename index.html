@@ -1,0 +1,190 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Network security governance · Jacob Murphy</title><style>body{margin:0;background:#081724;color:#eff6ff;font:16px/1.55 system-ui;--accent:#74efd1}
+main{width:92%;max-width:1152px;margin:auto;padding:0 0 64px;box-sizing:border-box}
+.wrap{width:100%}
+header.portfolio{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 25px;padding:20px 0;border-bottom:1px solid #30465b;background:transparent;letter-spacing:normal;color:#f1f6fa;font:700 17px/1.5 system-ui}
+.portfolio nav{display:flex;flex-wrap:wrap;gap:8px 19px;font:600 14px/1.5 system-ui}
+.portfolio a,.introLink{color:var(--accent);text-decoration:none}
+.portfolio a:hover,.introLink:hover{text-decoration:underline}
+.portfolio b:before{display:inline-block;content:"";width:9px;height:9px;margin-right:10px;border-radius:100%;background:var(--accent);box-shadow:0 0 12px #74efd180}
+#opening{margin:0;padding:clamp(26px,4vw,48px) 0 12px;background:none;border:0}
+#opening small{font:700 13px/1.5 monospace;letter-spacing:.09em;color:var(--accent)}
+#opening h1{font:700 clamp(35px,4.8vw,60px)/1.07 system-ui;letter-spacing:-.045em;color:#eff6ff;max-width:24ch;margin:14px 0 18px}
+#opening p{font:400 17px/1.55 system-ui;max-width:74ch;color:#c1d1df;margin:0 0 18px}
+#opening button,#opening button#tour{display:inline-flex;align-items:center;gap:12px;margin:0 15px 0 0;padding:13px 19px;min-height:48px;font:700 16px/1.4 system-ui;background:var(--accent);color:#06241f;border:0;border-radius:9px;cursor:pointer;box-shadow:none}
+#opening button:hover,#opening button#tour:hover{background:white}
+#opening .introLink{display:inline-block;padding:9px 0;font:600 15px/1.5 system-ui}
+#opening .duration{font:400 14px/1.5 system-ui;margin:12px 0 0;color:#abc1d5}
+#server,#casehead{margin-top:26px}
+h2{font:700 clamp(26px,3vw,38px)/1.1 system-ui;letter-spacing:-.035em}
+@media(max-width:630px){header.portfolio{padding:14px 0}.portfolio nav{gap:6px 14px;font-size:13px}#opening p{font-size:16px}#opening button{max-width:100%}#opening .duration{margin-top:5px}}
+/* Shared portfolio design */
+:root{--page:#081724;--panel:#102639;--raised:#16334b;--edge:#30465b;--copy:#c1d1df;--secondary:#abc1d5;--heading:#eff6ff;--accent:#74efd1;--onaccent:#06241f;--selected:#0d403d;--attention:#ffcf8d;--error:#ffad9e;--code:#061421}
+body{color:var(--heading);background:var(--page);font:16px/1.55 system-ui}
+main p,main .lede,main .lesson p,main .focusInfo p{color:var(--copy);font:400 16px/1.55 system-ui}
+main .note,main .caption,main .num{color:var(--secondary);font:400 14px/1.5 system-ui}
+main .meta,main small:not(.metric small),.portfolioMark{font:700 12px/1.55 monospace;letter-spacing:.09em;color:var(--accent);text-transform:uppercase}
+main h2{font:700 clamp(26px,3vw,38px)/1.1 system-ui;letter-spacing:-.035em}
+main h3,#server h3,.inspect h3,.zoneInfo h3{font:700 22px/1.2 system-ui;letter-spacing:-.025em}
+main a,summary,button.minor,button.sub,.reset{color:var(--accent);font-weight:650}
+main a:hover,summary:hover,button.minor:hover,button.sub:hover,.reset:hover{color:var(--heading)}
+main article,main aside,main .demo,main .handoff,main .guardrail,main .map,main .inspect,main .zoneInfo,main .rail,main .paths article,main details{background:var(--panel);border:1px solid var(--edge);border-radius:15px;box-shadow:none}
+main .notes article,main .impactGrid article{padding:17px}
+main .bar,main #casehead,main .toolbar,main .casefoot,main .focusInfo,main #mailStory,main .secure,main .hint,main .answer{background:var(--raised);border-color:var(--edge)}
+main .receipt,main pre,main #source pre,main .lookup pre,main #code pre,main .log code{background:var(--code);color:var(--heading);font:14px/1.55 ui-monospace,Consolas,monospace}
+main .receipt,main pre{border-radius:10px}
+main select,#server select{background:var(--code);color:var(--heading);border:1px solid #52718a;border-radius:9px;font:500 15px system-ui}
+button,input,select{accent-color:var(--accent)}
+button,main .primary{border-radius:9px;font-family:system-ui}
+#go,#next:not(.restart),#follow,#zoneNext,#allow,#block,#save,.export:not(.sub),main .primary,#demo #run:not(:disabled),#mapRun:not(:disabled),.impactLink,#impact .impactLink{background:var(--accent);color:var(--onaccent);font-weight:700;border:0;box-shadow:none}
+main button.choice,main .diagram button,main .tree button,main .node,main .examples button,main .milestones button{background:var(--raised);color:var(--heading);border:1px solid #52718a;border-radius:9px}
+main button.choice:hover,main .diagram button:hover,main .tree button:hover,main .node:hover,main .examples button:hover,main .milestones button:hover{border-color:var(--accent);background:#214862}
+main button[aria-pressed=true],main .diagram button[aria-pressed=true],main .tree button[aria-pressed=true],main .node[aria-pressed=true],main .examples button[aria-pressed=true],main .milestones button[aria-pressed=true]{background:var(--selected);color:var(--accent);border-color:var(--accent)}
+main button.choice.miss,main .hint{border-color:var(--attention)}
+main .bad,main .metric[data-tone=error] strong{color:var(--error)}main .warn,main .metric[data-tone=alert] strong,#warning,#status:not(.pass){color:var(--attention)}
+main button:disabled:not([aria-pressed=true]),#demo #run:disabled,#mapRun:disabled{background:var(--edge);color:var(--copy);opacity:1}
+main button:not(.minor,.sub,.choice,.reset):not(:disabled):not([aria-pressed]):hover,main .primary:hover{filter:brightness(1.12)}
+main :focus-visible{outline:3px solid var(--attention);outline-offset:3px}
+#opening+section,#casehead{margin:30px 0 16px;padding-top:0}
+#casehead{padding:12px 17px}
+main footer.portfolioEnd{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;margin-top:38px;padding:20px 0 0;border-top:1px solid var(--edge);background:transparent;color:var(--secondary);font:14px system-ui}
+@media(max-width:740px){main article,main .notes article,main .impactGrid article{padding:15px}main h3,#server h3,.inspect h3,.zoneInfo h3{font-size:20px}}
+
+section{margin-top:42px;scroll-margin-top:18px}article,details{padding:clamp(15px,3vw,26px);margin:18px 0}button,select{font:650 16px system-ui;max-width:100%;padding:12px 15px;border:0;border-radius:9px;background:var(--accent);color:var(--onaccent);cursor:pointer;margin:6px 8px 6px 0}button:hover{filter:brightness(1.1)}#reset{color:var(--accent);background:none;text-decoration:underline}summary{cursor:pointer}pre{padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:520px;overflow:auto}.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}.box{background:var(--code);padding:17px;border-radius:12px;min-width:0;overflow-wrap:anywhere}.box p,.line{padding:9px 0;border-bottom:1px solid var(--edge);margin:3px 0}#status{color:var(--attention)}#feedback{border-left:3px solid var(--accent);padding-left:12px}#run[hidden]{display:none}label{display:block;font-weight:650}small{display:block}.note{font-size:14px}#demo h3{margin:12px 0}b{color:var(--accent)}@media(max-width:720px){.split{grid-template-columns:1fr}.box{padding:12px}button{font-size:15px}}
+section{scroll-margin-top:18px}main button[aria-pressed=false]{background:var(--raised);color:var(--heading)}#coverage{overflow-wrap:anywhere}#lab{margin-top:32px}#task{white-space:normal}#access .split{margin:16px 0}</style>
+<main><header class="portfolio"><b>Jacob Murphy</b><nav><a href="#access">Access review</a><a href="#baseline">Templates</a><a href="#audit">Audit logs</a><a href="#lab" onclick="document.getElementById(&quot;lab&quot;).open=true">PowerShell lab</a></nav></header>
+<section id="opening"><small>NETWORK SECURITY / ADMINISTRATIVE ACCESS</small><h1>Who should be able to change a corporate firewall?</h1>
+<p>Across roughly 200 locations, a field support account could change corporate firewalls. I replaced organization-wide Meraki privileges with network tags. Technicians could still support assigned sites while corporate settings stayed outside their reach.</p>
+<button id="launch">Review permissions ↓</button><a class="introLink" href="#audit">Inspect audit coverage</a><p class="duration">2 minutes · Interactive simulation · Fictional records</p></section>
+<section id="access"><small>01 / LEAST PRIVILEGE</small><h2>Keep field support working</h2>
+<p>Helpdesk and field technicians share the same access boundary in this example. Select a task to compare permissions before and after the change.</p>
+<article><label>Requested action<br><select id="task"><option>Change a rule at an assigned site</option><option>Change a corporate firewall rule</option><option>Manage organization administrators</option><option>Change a rule at an unassigned site</option></select></label>
+<div class="split" aria-live="polite"><div class="box"><small>BEFORE / ORGANIZATION ADMIN</small><h3>Allowed</h3>Full organization access</div><div class="box"><small>AFTER / NETWORK TAGS</small><h3 id="decision"></h3><p id="reason"></p></div></div>
+<button id="compare">Try corporate access →</button></article></section>
+<section id="baseline"><small>02 / STANDARD CONFIGURATION</small><h2>What stayed with each team?</h2>
+<p>I created Meraki firewall templates to give field deployments a consistent starting point. Network engineering later refined the policies and took over ongoing management. Security retained access mainly for audits.</p>
+<details><summary>Security · Firewall templates</summary><p>The baseline covered VLAN segmentation, guest isolation, inter-VLAN rules, threat protection, content filtering, DNS, DHCP and logging. VPN requests followed a separate approval and setup process with security and engineering.</p></details>
+<details><summary>Field technicians · Site-specific changes</summary><p>After subnet setup, technicians configured the routable VLAN, migrated clients and added necessary local firewall rules for communication between VLANs.</p></details>
+<details><summary>Security and networking · Cisco AnyConnect handoff</summary><p>I operated and helped troubleshoot a provisioning script my manager created. I supplied the appliance, network and group details. The script created an Entra enterprise application and group and exported XML for networking to finish VPN setup.</p></details>
+<button id="viewAudit">Explore administrative logs ↓</button></section>
+<section id="audit"><small>03 / MICROSOFT SENTINEL</small><h2>Which changes could we investigate centrally?</h2>
+<p>I built API tooling to collect Meraki administrative changes for review in Sentinel. The goal was to see who changed firewall rules, network settings or administrator access.</p>
+<article><button id="meraki" aria-pressed="true">Meraki</button><button id="unifi" aria-pressed="false">Self-hosted UniFi</button>
+<div aria-live="polite" id="coverage"></div></article></section>
+<details id="lab"><summary>Optional PowerShell lab · Device inventory reconciliation</summary><p>This independent exercise uses mock device records. It does not use administrator logs or represent a UniFi integration with Sentinel.</p>
+<section id="demo"><button id="start">Inspect the records ↓</button><small>GUIDED WALKTHROUGH / OFFLINE LAB</small><h2>Reconcile two controller formats</h2>
+<label>Scenario<br><select id="scenario"><option value="conflict">Conflicting device location</option><option value="repeat">Repeated observation</option><option value="trust">Untrusted controller response</option></select></label>
+<article><div class="split"><div class="box" id="inputs"></div><div class="box" id="output"></div></div>
+<div aria-live="polite"><small id="status"></small><h3 id="heading"></h3><p id="feedback"></p></div><button id="run"></button><button id="reset">Reset</button></article></section>
+<section id="design"><small>ENGINEERING DECISIONS</small><h2>When to stop an import</h2><p>Rejecting an entire batch protects the inventory from contradictory records but delays valid updates too. The lab uses a Boolean trust flag and fictional identifiers. It performs no network requests, TLS handshakes or certificate validation.</p></section>
+<details id="source"><summary>Inspect the PowerShell model · PASS 7 checks</summary><p>The browser simulates the steps in JavaScript using results captured from the local model. The PowerShell tests run separately on synthetic data.</p><pre># Self-contained PowerShell 7 lab. All inputs are synthetic.
+param([switch]$Verify)
+Set-StrictMode -Version Latest
+$ErrorActionPreference = &#39;Stop&#39;
+$script:passed = 0
+
+function Confirm-Test([bool]$Ok, [string]$Name) {
+    if (!$Ok) { throw &quot;Failed check: $Name&quot; }
+    $script:passed++
+}
+
+function Confirm-Rejection([scriptblock]$Case, [string]$Expected) {
+    $message = &#39;&#39;
+    try { $null = &amp; $Case } catch { $message = $_.Exception.Message }
+    Confirm-Test ($message -ceq $Expected) $Expected
+}
+
+function Get-MockInventory($Responses) {
+    $items = @{}
+    foreach ($response in $Responses) {
+        if ($response.tls -isnot [bool] -or !$response.tls) { throw &#39;Untrusted controller&#39; }
+        switch ($response.provider) {
+            &#39;Meraki&#39; { $records = @($response.devices) }
+            &#39;UniFi&#39;  { $records = @($response.data) }
+            default  { throw &#39;Unknown controller&#39; }
+        }
+        foreach ($record in $records) {
+            if ($response.provider -eq &#39;Meraki&#39;) {
+                $serial = $record.serial
+                $site = $record.networkId
+            } else {
+                $serial = $record.mac
+                $site = $record.site_id
+            }
+            if (!$serial -or !$site) { throw &#39;Incomplete inventory record&#39; }
+            $id = &quot;$($response.provider)/$serial&quot;
+            if ($items.ContainsKey($id) -and $items[$id].Site -ne $site) { throw &#39;Conflicting site&#39; }
+            $items[$id] = [pscustomobject]@{Controller=$response.provider; Device=$serial; Site=$site}
+        }
+    }
+    $items.Values | Sort-Object Controller, Device
+}
+
+$first = @{provider=&#39;Meraki&#39;;tls=$true;devices=@(@{serial=&#39;demo-01&#39;;networkId=&#39;north&#39;})}
+$second = @{provider=&#39;UniFi&#39;;tls=$true;data=@(@{mac=&#39;02:00:00:00:00:01&#39;;site_id=&#39;south&#39;})}
+$result = @(Get-MockInventory @($first,$second,$first))
+if ($Verify) {
+    Confirm-Test ($result.Count -eq 2) &#39;repeat inventory collapsed&#39;
+    Confirm-Test ($result[0].Site -eq &#39;north&#39; -and $result[1].Site -eq &#39;south&#39;) &#39;provider field mapping&#39;
+    foreach ($provider in @(&#39;Meraki&#39;,&#39;UniFi&#39;)) {
+        Confirm-Rejection { Get-MockInventory @($first,@{provider=$provider;tls=$false}) } &#39;Untrusted controller&#39;
+    }
+    Confirm-Rejection { Get-MockInventory @(@{provider=&#39;Meraki&#39;;tls=&#39;false&#39;}) } &#39;Untrusted controller&#39;
+    Confirm-Rejection { Get-MockInventory @(@{provider=&#39;other&#39;;tls=$true}) } &#39;Unknown controller&#39;
+    Confirm-Rejection { Get-MockInventory @($first,@{provider=&#39;Meraki&#39;;tls=$true;devices=@(@{serial=&#39;demo-01&#39;;networkId=&#39;other&#39;})}) } &#39;Conflicting site&#39;
+}
+if ($Verify) { &quot;PASS $script:passed checks&quot; } else { $result }
+</pre><a href="Demo.ps1" download>Download the offline PowerShell lab</a></details>
+</details><footer class="portfolioEnd"><span>Jacob Murphy · Cybersecurity Engineer</span><a href="#opening">Back to top ↑</a></footer></main>
+<script>
+const el=id=>document.getElementById(id),model=[{"Controller":"Meraki","Device":"demo-01","Site":"north"},{"Controller":"UniFi","Device":"02:00:00:00:00:01","Site":"south"}]
+let stage=0
+const lines=items=>items.map(t=>'<div class="line">'+t+'</div>').join('')
+function panel(label,items){return '<small>'+label+'</small>'+lines(items)}
+function show(status,title,text,action){
+el('status').textContent=status;el('heading').textContent=title;el('feedback').textContent=text;el('run').textContent=action||'';el('run').hidden=!action}
+function render(){
+const scenario=el('scenario').value
+const fault=scenario==='conflict'?'Conflicting site':scenario==='trust'?'Untrusted controller':''
+let raw=['Meraki · demo-01 · north','UniFi · 02:00:00:00:00:01 · south','Meraki · demo-01 · '+(scenario==='conflict'?'west':'north')]
+if(scenario==='trust')raw[1]+=' · Trust check failed'
+el('inputs').innerHTML=panel('INCOMING RECORDS',raw)
+el('output').innerHTML=panel('INVENTORY',['No rows published'])
+if(!stage)return show('3 INPUTS','Can these records share one inventory?','Check the controller responses before combining device and site fields.','Validate sources →')
+if(fault&&stage===1)return show('BATCH REJECTED',fault,scenario==='trust'?'The UniFi response failed the simulated trust check. The entire batch is withheld.':'The same Meraki serial points to two sites. A silent overwrite could send an engineer to the wrong location. Hold the batch for reconciliation.',scenario==='trust'?'Use a new verified fixture →':'Use reconciled site data →')
+if(fault){
+el('inputs').innerHTML=panel('CORRECTED FIXTURE',['Meraki · demo-01 · north','UniFi · 02:00:00:00:00:01 · south','Meraki · demo-01 · north'])
+}
+const step=stage-Number(Boolean(fault))
+if(step===1){el('output').innerHTML=panel('FIELD MAPPING',['Meraki · serial → device, networkId → site','UniFi · mac → device, site_id → site'])
+return show('VALIDATED','Map both controller formats','Each key combines the controller name with its device identifier. Exact repeats collapse only after checking site consistency.','Build inventory →')}
+el('output').innerHTML=panel('NORMALIZED INVENTORY',model.map(r=>[r.Controller,r.Device,r.Site].join(' · ')))
+show('2 UNIQUE DEVICES','One repeated observation removed','Both sites are represented. Try another scenario to see why a site conflict or a failed trust check should stop the import.')
+}
+
+function reset(){stage=0;render()}
+el('scenario').onchange=reset
+el('start').onclick=()=>{reset();el('demo').scrollIntoView()}
+el('reset').onclick=reset
+el('run').onclick=()=>{stage++;render()}
+render()
+const tasks=el('task')
+function compareAccess(){
+const n=tasks.selectedIndex
+el('decision').textContent=n===0?'Allowed':'Denied'
+el('decision').style.color=n===0?'var(--accent)':'var(--attention)'
+el('reason').textContent=['The tag matches. A technician can fix local connectivity without waiting for a central administrator.','A technician resolving a local issue can no longer accidentally change a corporate firewall.','Support staff can troubleshoot a site without being able to extend privileges across the organization.','This site is outside the assigned tag scope.'][n]
+el('compare').textContent=n===0?'Try corporate access →':'Explore the firewall baseline ↓'
+}
+el('launch').onclick=()=>el('access').scrollIntoView()
+tasks.onchange=compareAccess
+el('compare').onclick=()=>{if(tasks.selectedIndex===0){tasks.selectedIndex=1;compareAccess()}else el('baseline').scrollIntoView()}
+el('viewAudit').onclick=()=>el('audit').scrollIntoView()
+function auditView(active){
+for(const key of ['meraki','unifi'])el(key).setAttribute('aria-pressed',String(active===key))
+el('coverage').innerHTML=active==='meraki'?'<h3>Administrative events available</h3><p>Meraki API → Hourly Azure Automation runbook → Log Analytics → Microsoft Sentinel</p>'+panel('SYNTHETIC AUDIT EXAMPLES',['09:12 · Field technician · Updated a rule at an assigned site','09:26 · Network engineer · Changed a network setting','09:41 · Administrator · Updated an administrative role'])+'<p>These records identify changes to review. Check the change request before deciding whether an action was authorized.</p>':'<h3>Administrative events unavailable through this API</h3><p>Our self-hosted UniFi controller did not expose the administrative audit events we needed through its API at the time. We could not use the same collection path for those events.</p><p><b>Audit conclusion</b> · An empty Sentinel search cannot establish that no UniFi settings changed. Record the coverage gap.</p>'
+}
+el('meraki').onclick=()=>auditView('meraki')
+el('unifi').onclick=()=>auditView('unifi')
+compareAccess();auditView('meraki')
+</script></html>
