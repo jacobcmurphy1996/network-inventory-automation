@@ -52,22 +52,53 @@ main footer.portfolioEnd{display:flex;gap:16px;justify-content:space-between;fle
 
 section{margin-top:42px;scroll-margin-top:18px}article,details{padding:clamp(15px,3vw,26px);margin:18px 0}button,select{font:650 16px system-ui;max-width:100%;padding:12px 15px;border:0;border-radius:9px;background:var(--accent);color:var(--onaccent);cursor:pointer;margin:6px 8px 6px 0}button:hover{filter:brightness(1.1)}#reset{color:var(--accent);background:none;text-decoration:underline}summary{cursor:pointer}pre{padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:520px;overflow:auto}.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}.box{background:var(--code);padding:17px;border-radius:12px;min-width:0;overflow-wrap:anywhere}.box p,.line{padding:9px 0;border-bottom:1px solid var(--edge);margin:3px 0}#status{color:var(--attention)}#feedback{border-left:3px solid var(--accent);padding-left:12px}#run[hidden]{display:none}label{display:block;font-weight:650}small{display:block}.note{font-size:14px}#demo h3{margin:12px 0}b{color:var(--accent)}@media(max-width:720px){.split{grid-template-columns:1fr}.box{padding:12px}button{font-size:15px}}
 section{scroll-margin-top:18px}main button[aria-pressed=false]{background:var(--raised);color:var(--heading)}#coverage{overflow-wrap:anywhere}#lab{margin-top:32px}#task{white-space:normal}#access .split{margin:16px 0}</style>
-<main><header class="portfolio"><b>Jacob Murphy</b><nav><a href="#access">Access review</a><a href="#baseline">Templates</a><a href="#audit">Audit logs</a><a href="#lab" onclick="document.getElementById(&quot;lab&quot;).open=true">PowerShell lab</a></nav></header>
+<style>#engineering{padding:32px 0}#engineering select{display:block;margin:8px 0 20px;max-width:100%}#engineering table{width:100%;text-align:left;border-collapse:collapse}#engineering td,#engineering th{padding:9px;border-bottom:1px solid #30465b}#engineering details{padding:12px 16px;margin:9px 0}#engineering pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:50vh;overflow:auto}.warnLab{color:#ffcf8d}.okLab{color:#74efd1}</style><style>
+#brief{max-width:850px;margin:16px 0 0;padding:12px 16px}
+#brief:not([open]){background:transparent}
+#opening #brief p{font-size:16px;margin:10px 0}
+#fix [hidden]{display:none!important}
+#fix button{margin:5px 8px 5px 0}
+#response:not(:empty){padding:12px 15px;border-left:3px solid var(--accent);background:var(--panel)}
+#drift select{display:block;margin:8px 0 16px;max-width:100%}
+#drift table{width:100%;text-align:left;border-collapse:collapse}
+#drift td,#drift th{padding:10px 6px;border-bottom:1px solid #30465b}
+#drift th,#brief strong{color:var(--accent)}
+#engineering summary{cursor:pointer}
+@media(max-width:650px){#drift article{padding:12px}#drift table{font-size:13px}#drift td,#drift th{padding:8px 3px;overflow-wrap:anywhere}#drift td:first-child{max-width:85px}}
+</style><main><header class="portfolio"><b>Jacob Murphy</b><nav><a href="#access">Access review</a><a href="#drift">Tag audit</a><a href="#baseline">Templates</a><a href="#audit">Audit logs</a><a href="#engineering">PowerShell</a></nav></header>
 <section id="opening"><small>NETWORK SECURITY / ADMINISTRATIVE ACCESS</small><h1>Who should be able to change a corporate firewall?</h1>
-<p>Across roughly 200 locations, a field support account could change corporate firewalls. I replaced organization-wide Meraki privileges with network tags. Technicians could still support assigned sites while corporate settings stayed outside their reach.</p>
-<button id="launch">Review permissions ↓</button><a class="introLink" href="#audit">Inspect audit coverage</a><p class="duration">2 minutes · Interactive simulation · Fictional records</p></section>
+<p>Helpdesk staff and field technicians needed to fix local connectivity problems across roughly 200 locations. Their Meraki permissions also let them change corporate firewalls. I used network tags to limit their access to assigned field sites while preserving their ability to make local changes.</p>
+<button id="launch">Review permissions ↓</button><a class="introLink" href="#engineering">Inspect the PowerShell audit</a>
+<p class="duration">2 minutes · Fictional sites and events · No live changes</p>
+<details id="brief"><summary>Short on time? See the outcome in 30 seconds</summary>
+<p><strong>Field support</strong> kept the ability to change rules at assigned locations. Corporate firewalls and organization-wide administrator settings were outside that role.</p>
+<p><strong>Security</strong> could review Meraki administrator changes in Sentinel. Our self-hosted UniFi controller did not provide equivalent audit events through its API at the time.</p>
+<a href="#drift">Try the wrong-tag scenario ↓</a></details></section>
 <section id="access"><small>01 / LEAST PRIVILEGE</small><h2>Keep field support working</h2>
 <p>Helpdesk and field technicians share the same access boundary in this example. Select a task to compare permissions before and after the change.</p>
 <article><label>Requested action<br><select id="task"><option>Change a rule at an assigned site</option><option>Change a corporate firewall rule</option><option>Manage organization administrators</option><option>Change a rule at an unassigned site</option></select></label>
 <div class="split" aria-live="polite"><div class="box"><small>BEFORE / ORGANIZATION ADMIN</small><h3>Allowed</h3>Full organization access</div><div class="box"><small>AFTER / NETWORK TAGS</small><h3 id="decision"></h3><p id="reason"></p></div></div>
 <button id="compare">Try corporate access →</button></article></section>
-<section id="baseline"><small>02 / STANDARD CONFIGURATION</small><h2>What stayed with each team?</h2>
+<section id="drift"><small>02 / CHECK THE ACCESS BOUNDARY</small>
+<h2>What if a corporate firewall gets the wrong tag?</h2>
+<p>Support is assigned to North. South belongs to another team. Headquarters should be off limits. Try adding the North tag to headquarters and check what changes.</p>
+<label for="labSelect">Access snapshot</label>
+<select id="labSelect"><option>Before · Organization administrator</option><option selected>After · Assigned sites only</option><option>Wrong tag · Headquarters</option></select>
+<article aria-live="polite"><h3 id="labResult"></h3><div style="overflow:auto"><table><thead><tr><th>Target</th><th>Grant</th><th>Expected</th><th>Actual</th><th>Review</th></tr></thead><tbody id="labRows"></tbody></table></div><p id="labDetail"></p></article>
+<p>These are recorded outputs from a synthetic PowerShell model. The audit compares effective grants with a separate list of approved sites. It never contacts a controller.</p><div id="fix">
+<button id="mistag">Simulate the wrong tag →</button>
+<div id="question" hidden><h3>How would you protect headquarters and keep North online?</h3>
+<p>The same <code>support-north</code> tag now appears on both networks. North still needs local support.</p>
+<button id="revoke" class="sub">Remove the technician’s role</button> <button id="correct">Remove the tag from HQ only</button></div>
+<p role="status" id="response"></p>
+<a href="#baseline">See how the teams divided responsibilities ↓</a> · <a href="#engineering">Read the audit logic ↓</a></div>
+</section><section id="baseline"><small>03 / STANDARD CONFIGURATION</small><h2>What stayed with each team?</h2>
 <p>I created Meraki firewall templates to give field deployments a consistent starting point. Network engineering later refined the policies and took over ongoing management. Security retained access mainly for audits.</p>
 <details><summary>Security · Firewall templates</summary><p>The baseline covered VLAN segmentation, guest isolation, inter-VLAN rules, threat protection, content filtering, DNS, DHCP and logging. VPN requests followed a separate approval and setup process with security and engineering.</p></details>
 <details><summary>Field technicians · Site-specific changes</summary><p>After subnet setup, technicians configured the routable VLAN, migrated clients and added necessary local firewall rules for communication between VLANs.</p></details>
 <details><summary>Security and networking · Cisco AnyConnect handoff</summary><p>I operated and helped troubleshoot a provisioning script my manager created. I supplied the appliance, network and group details. The script created an Entra enterprise application and group and exported XML for networking to finish VPN setup.</p></details>
 <button id="viewAudit">Explore administrative logs ↓</button></section>
-<section id="audit"><small>03 / MICROSOFT SENTINEL</small><h2>Which changes could we investigate centrally?</h2>
+<section id="audit"><small>04 / MICROSOFT SENTINEL</small><h2>Which changes could we investigate centrally?</h2>
 <p>I built API tooling to collect Meraki administrative changes for review in Sentinel. The goal was to see who changed firewall rules, network settings or administrator access.</p>
 <article><button id="meraki" aria-pressed="true">Meraki</button><button id="unifi" aria-pressed="false">Self-hosted UniFi</button>
 <div aria-live="polite" id="coverage"></div></article></section>
@@ -135,7 +166,233 @@ if ($Verify) {
 }
 if ($Verify) { &quot;PASS $script:passed checks&quot; } else { $result }
 </pre><a href="Demo.ps1" download>Download the offline PowerShell lab</a></details>
-</details><footer class="portfolioEnd"><span>Jacob Murphy · Cybersecurity Engineer</span><a href="#opening">Back to top ↑</a></footer></main>
+</details><section id="engineering"><small>TECHNICAL REVIEW · 8 POWERSHELL TESTS</small><h2>How the audit detects excess access</h2><p>The reconstructed check compares assigned sites with actual permissions from organization roles, direct grants and tags. The three example sites illustrate the policy. They are not a count of production findings.</p><h3>Inspect the implementation</h3><details><summary>Run the scope review</summary><p>Review-Scope.ps1</p><pre tabindex="0">#Requires -Version 7.5
+param([switch]$SimulateMistag)
+Set-StrictMode -Version Latest
+$ErrorActionPreference = &#39;Stop&#39;
+. &quot;$PSScriptRoot/src/AccessReview.ps1&quot;
+$sample = Get-Content &quot;$PSScriptRoot/samples/scope.json&quot; -Raw | ConvertFrom-Json
+if ($SimulateMistag) { $sample.sites[1].tags += &#39;support-north&#39; }
+$before = @(Get-SiteReview $sample $sample.before)
+$after = @(Get-SiteReview $sample $sample.after)
+[pscustomobject]@{
+    Before = $before
+    After = $after
+    Baseline = @(Test-SiteBaseline $sample.baseline)
+    Changes = @(Get-ChangeReview $sample $after)
+}</pre></details><details><summary>Inspect grant, change and baseline checks</summary><p>src/AccessReview.ps1</p><pre tabindex="0"># Synthetic effective permissions. A tag match grants access even when it is a mistake.
+function Get-SiteReview($Snapshot, $Grant) {
+    if ($Grant.orgAdmin -isnot [bool]) { throw &#39;Unknown organization role&#39; }
+    $ids = @($Snapshot.sites.id)
+    if (!$ids.Count -or @($ids | Sort-Object -Unique).Count -ne $ids.Count) { throw &#39;Invalid inventory&#39; }
+    foreach ($id in @($Grant.direct) + @($Snapshot.approvedSites)) {
+        if (!$id -or $id -notin $ids) { throw &#39;Unknown site reference&#39; }
+    }
+    foreach ($tag in $Grant.tags) {
+        if ([string]::IsNullOrWhiteSpace($tag) -or $tag -notin $Snapshot.sites.tags) { throw &#39;Unresolved tag&#39; }
+    }
+    foreach ($site in $Snapshot.sites) {
+        if (!$site.id -or $site.type -notin &#39;field&#39;,&#39;corporate&#39;) { throw &#39;Invalid site&#39; }
+        $approved = $site.type -eq &#39;field&#39; -and $site.id -in $Snapshot.approvedSites
+        $reason = if ($Grant.orgAdmin) { &#39;Organization admin&#39; }
+            elseif ($site.id -in $Grant.direct) { &#39;Direct grant&#39; }
+            elseif (@($site.tags | Where-Object { $_ -in $Grant.tags }).Count) { &#39;Tag match&#39; }
+            else { &#39;No grant&#39; }
+        $actual = $reason -ne &#39;No grant&#39;
+        [pscustomobject]@{
+            Target = $site.id
+            Reason = $reason
+            Allowed = $actual
+            Expected = $approved
+            Finding = if ($actual -eq $approved) { &#39;Matches&#39; } elseif ($actual) { &#39;Excess access&#39; } else { &#39;Missing access&#39; }
+        }
+    }
+    [pscustomobject]@{
+        Target = &#39;Manage administrators&#39;
+        Reason = &#39;Organization role&#39;
+        Allowed = $Grant.orgAdmin
+        Expected = $false
+        Finding = if ($Grant.orgAdmin) { &#39;Excess access&#39; } else { &#39;Matches&#39; }
+    }
+}
+
+function Get-ChangeReview($Snapshot, $Scope) {
+    foreach ($event in $Snapshot.changes) {
+        $match = @($Scope | Where-Object Target -eq $event.site)
+        $reason = if ($event.role -ne &#39;field-support&#39; -or $match.Count -ne 1) { &#39;Verify scope&#39; }
+            elseif (!$match[0].Allowed -or !$match[0].Expected) { &#39;Investigate out-of-scope change&#39; }
+            elseif (!$event.ticket) { &#39;Confirm change approval&#39; }
+            else { &#39;Compare with change ticket&#39; }
+        [pscustomobject]@{Time=$event.time;Site=$event.site;Action=$event.action;Ticket=$event.ticket;Review=$reason}
+    }
+}
+
+function Test-SiteBaseline($Settings) {
+    foreach ($control in &#39;guestIsolation&#39;,&#39;segmentation&#39;,&#39;threatProtection&#39;,&#39;adminLogging&#39;) {
+        $value = $Settings.PSObject.Properties[$control]
+        [pscustomobject]@{
+            Control = $control
+            Result = if (!$value -or $value.Value -isnot [bool]) { &#39;Unknown&#39; }
+                elseif ($value.Value) { &#39;Enabled&#39; } else { &#39;Review&#39; }
+        }
+    }
+}</pre></details><details><summary>See the synthetic site inventory and audit records</summary><p>samples/scope.json</p><pre tabindex="0">{
+  &quot;approvedSites&quot;: [
+    &quot;north&quot;
+  ],
+  &quot;sites&quot;: [
+    {
+      &quot;id&quot;: &quot;north&quot;,
+      &quot;type&quot;: &quot;field&quot;,
+      &quot;tags&quot;: [
+        &quot;support-north&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;hq&quot;,
+      &quot;type&quot;: &quot;corporate&quot;,
+      &quot;tags&quot;: [
+        &quot;corporate&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;south&quot;,
+      &quot;type&quot;: &quot;field&quot;,
+      &quot;tags&quot;: [
+        &quot;support-south&quot;
+      ]
+    }
+  ],
+  &quot;before&quot;: {
+    &quot;orgAdmin&quot;: true,
+    &quot;tags&quot;: [],
+    &quot;direct&quot;: []
+  },
+  &quot;after&quot;: {
+    &quot;orgAdmin&quot;: false,
+    &quot;tags&quot;: [
+      &quot;support-north&quot;
+    ],
+    &quot;direct&quot;: []
+  },
+  &quot;baseline&quot;: {
+    &quot;guestIsolation&quot;: true,
+    &quot;segmentation&quot;: true,
+    &quot;threatProtection&quot;: true,
+    &quot;adminLogging&quot;: true
+  },
+  &quot;changes&quot;: [
+    {
+      &quot;time&quot;: &quot;09:04&quot;,
+      &quot;site&quot;: &quot;north&quot;,
+      &quot;role&quot;: &quot;field-support&quot;,
+      &quot;action&quot;: &quot;Firewall change&quot;,
+      &quot;ticket&quot;: &quot;LAB-042&quot;
+    },
+    {
+      &quot;time&quot;: &quot;10:02&quot;,
+      &quot;site&quot;: &quot;hq&quot;,
+      &quot;role&quot;: &quot;field-support&quot;,
+      &quot;action&quot;: &quot;Firewall change&quot;,
+      &quot;ticket&quot;: null
+    }
+  ]
+}</pre></details><details><summary>Read the eight tests</summary><p>tests/AccessReview.Tests.ps1</p><pre tabindex="0">Describe &#39;Field support scope&#39; {
+    BeforeEach {
+        Set-StrictMode -Version Latest
+        $ErrorActionPreference = &#39;Stop&#39;
+        $root = Join-Path $PSScriptRoot &#39;..&#39;
+        . &quot;$root/src/AccessReview.ps1&quot;
+        $s = Get-Content &quot;$root/samples/scope.json&quot; -Raw | ConvertFrom-Json
+    }
+    It &#39;preserves assigned access and removes three excessive grants&#39; {
+        $r = &amp; &quot;$root/Review-Scope.ps1&quot;
+        if (@($r.Before | Where-Object Finding -eq &#39;Excess access&#39;).Count -ne 3 -or
+            @($r.After | Where-Object Allowed).Count -ne 1 -or !$r.After[0].Allowed) { throw &#39;Scope drift&#39; }
+    }
+    It &#39;detects a matching tag mistakenly applied to HQ&#39; {
+        $r = &amp; &quot;$root/Review-Scope.ps1&quot; -SimulateMistag
+        if ($r.After[1].Finding -ne &#39;Excess access&#39; -or !$r.After[1].Allowed) { throw &#39;False assurance&#39; }
+    }
+    It &#39;finds residual direct grants&#39; {
+        $s.after.direct = @(&#39;south&#39;)
+        if (@(Get-SiteReview $s $s.after)[2].Finding -ne &#39;Excess access&#39;) { throw &#39;Direct access&#39; }
+    }
+    It &#39;detects lost support coverage&#39; {
+        $s.after.tags = @()
+        if (@(Get-SiteReview $s $s.after)[0].Finding -ne &#39;Missing access&#39;) { throw &#39;Stranded site&#39; }
+    }
+    It &#39;rejects an unknown tag&#39; {
+        $s.after.tags = @(&#39;unknown&#39;)
+        $msg = &#39;&#39;
+        try { Get-SiteReview $s $s.after } catch { $msg = $_.Exception.Message }
+        if ($msg -ne &#39;Unresolved tag&#39;) { throw &#39;Unknown scope&#39; }
+    }
+    It &#39;does not infer successful controls from missing configuration&#39; {
+        $s.baseline.adminLogging = $null
+        $s.baseline.guestIsolation = $false
+        $r = @(Test-SiteBaseline $s.baseline)
+        if ($r[0].Result -ne &#39;Review&#39; -or $r[3].Result -ne &#39;Unknown&#39;) { throw &#39;Coverage&#39; }
+    }
+    It &#39;investigates corporate changes even if a tag permits them&#39; {
+        $r = &amp; &quot;$root/Review-Scope.ps1&quot; -SimulateMistag
+        if ($r.Changes[1].Review -ne &#39;Investigate out-of-scope change&#39;) { throw &#39;Policy bypass&#39; }
+    }
+    It &#39;requests supporting evidence for a missing ticket&#39; {
+        $s.changes[0].ticket = $null
+        $scope = @(Get-SiteReview $s $s.after)
+        if (@(Get-ChangeReview $s $scope)[0].Review -ne &#39;Confirm change approval&#39;) { throw &#39;Ticket&#39; }
+    }
+}</pre></details><details><summary>Review audit coverage and limitations</summary><p>Engineering.md</p><pre tabindex="0"># Can field support still change a corporate firewall?
+
+I narrowed Meraki administrator permissions using network tags across an environment of roughly 200 locations. I built firewall templates and centralized Meraki administrative logs. The example below is a reconstructed policy review for three fictional sites. It is not a live Meraki API client.
+
+## Run a control review
+
+From this folder in PowerShell 7.5+ run
+
+~~~powershell
+$review = ./Review-Scope.ps1
+$review.Before | Format-Table
+$review.After | Format-Table
+$review.Baseline
+$review.Changes
+(./Review-Scope.ps1 -SimulateMistag).After
+Invoke-Pester ./tests
+~~~
+
+The [inventory](samples/scope.json) separates approved sites from grants. The [audit](src/AccessReview.ps1) computes access from organization-wide administration, direct grants and matching tags. It then checks that access against independent policy. A tag copied to headquarters creates an excess grant even if the technician&#39;s role stays unchanged.
+
+The baseline checks four illustrative configuration flags. Missing evidence is reported as unknown. Compare flagged changes with the actor, historical site scope and approved change record. A present-day assignment cannot establish permissions at the time of a historical event. The two events are independent review scenarios.
+
+The actual work centralized Meraki administrative logs for review. Our self-hosted UniFi controller did not expose equivalent API data at the time. The [inventory exercise](Demo.ps1) handles inventory only. The lab does not claim equivalent audit coverage, reproduce production firewall rules or implement the full vendor authorization model.</pre></details></section><script>(()=>{const snapshots=[[{"Target":"north","Reason":"Organization admin","Allowed":true,"Expected":true,"Finding":"Matches"},{"Target":"hq","Reason":"Organization admin","Allowed":true,"Expected":false,"Finding":"Excess access"},{"Target":"south","Reason":"Organization admin","Allowed":true,"Expected":false,"Finding":"Excess access"},{"Target":"Manage administrators","Reason":"Organization role","Allowed":true,"Expected":false,"Finding":"Excess access"}],[{"Target":"north","Reason":"Tag match","Allowed":true,"Expected":true,"Finding":"Matches"},{"Target":"hq","Reason":"No grant","Allowed":false,"Expected":false,"Finding":"Matches"},{"Target":"south","Reason":"No grant","Allowed":false,"Expected":false,"Finding":"Matches"},{"Target":"Manage administrators","Reason":"Organization role","Allowed":false,"Expected":false,"Finding":"Matches"}],[{"Target":"north","Reason":"Tag match","Allowed":true,"Expected":true,"Finding":"Matches"},{"Target":"hq","Reason":"Tag match","Allowed":true,"Expected":false,"Finding":"Excess access"},{"Target":"south","Reason":"No grant","Allowed":false,"Expected":false,"Finding":"Matches"},{"Target":"Manage administrators","Reason":"Organization role","Allowed":false,"Expected":false,"Finding":"Matches"}]]
+const pick=id=>document.getElementById(id)
+const selector=pick('labSelect')
+function switchReport(index){
+ selector.selectedIndex=index
+ displayLab()
+}
+pick('mistag').onclick=()=>{switchReport(selector.selectedIndex===0?1:2);pick('labResult').scrollIntoView({block:'center'})}
+pick('revoke').onclick=()=>{pick('response').textContent='That would also cut off support at North. The assignment is correct. Check which network received the extra tag.'}
+pick('correct').onclick=()=>{
+ switchReport(1)
+ pick('response').textContent='Simulated recheck passed. Headquarters is denied and North remains accessible. Review the tag change in the administrator logs and document who approved it.'
+ pick('labResult').scrollIntoView({block:'center'})
+}
+function displayLab(){
+ const index=document.getElementById('labSelect').selectedIndex
+ pick('question').hidden=index!==2
+ pick('mistag').hidden=index===2
+ pick('mistag').textContent=index===0?'Apply assigned-site access →':'Simulate the wrong tag →'
+ pick('response').textContent=''
+ const rows=snapshots[index]
+ const count=rows.filter(x=>x.Finding!=='Matches').length
+ document.getElementById('labResult').textContent=['Three permissions exceed the assignment','Support retains access to North','Headquarters is exposed again'][index]
+ document.getElementById('labRows').innerHTML=rows.map(x=>'<tr><td>'+({north:'North',hq:'Headquarters',south:'South'}[x.Target]||x.Target)+'</td><td>'+x.Reason+'</td><td>'+(x.Expected?'Allowed':'Denied')+'</td><td>'+(x.Allowed?'Allowed':'Denied')+'</td><td class="'+(x.Finding==='Matches'?'okLab':'warnLab')+'">'+x.Finding+'</td></tr>').join('')
+ document.getElementById('labDetail').textContent=count+(count===1?' discrepancy. ':' discrepancies. ')+['Organization-wide administration overrides site boundaries.','Corporate and unassigned firewalls are outside the support role.','The support role did not change. Review the HQ tag and administrator logs before correcting the assignment.'][index]
+}
+document.getElementById('labSelect').onchange=displayLab
+displayLab()})();</script><footer class="portfolioEnd"><span>Jacob Murphy · Cybersecurity Engineer</span><a href="#opening">Back to top ↑</a></footer></main>
 <script>
 const el=id=>document.getElementById(id),model=[{"Controller":"Meraki","Device":"demo-01","Site":"north"},{"Controller":"UniFi","Device":"02:00:00:00:00:01","Site":"south"}]
 let stage=0
@@ -174,11 +431,11 @@ const n=tasks.selectedIndex
 el('decision').textContent=n===0?'Allowed':'Denied'
 el('decision').style.color=n===0?'var(--accent)':'var(--attention)'
 el('reason').textContent=['The tag matches. A technician can fix local connectivity without waiting for a central administrator.','A technician resolving a local issue can no longer accidentally change a corporate firewall.','Support staff can troubleshoot a site without being able to extend privileges across the organization.','This site is outside the assigned tag scope.'][n]
-el('compare').textContent=n===0?'Try corporate access →':'Explore the firewall baseline ↓'
+el('compare').textContent=n===0?'Try corporate access →':'Check the network tags ↓'
 }
 el('launch').onclick=()=>el('access').scrollIntoView()
 tasks.onchange=compareAccess
-el('compare').onclick=()=>{if(tasks.selectedIndex===0){tasks.selectedIndex=1;compareAccess()}else el('baseline').scrollIntoView()}
+el('compare').onclick=()=>{if(tasks.selectedIndex===0){tasks.selectedIndex=1;compareAccess()}else el('drift').scrollIntoView()}
 el('viewAudit').onclick=()=>el('audit').scrollIntoView()
 function auditView(active){
 for(const key of ['meraki','unifi'])el(key).setAttribute('aria-pressed',String(active===key))

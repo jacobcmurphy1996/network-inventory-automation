@@ -9,14 +9,17 @@ Helpdesk staff and field technicians needed to resolve local network problems ac
 ## Walkthrough
 
 1. Compare four administrative tasks before and after the access change.
-2. Explore the firewall baseline and the handoff between security, network engineering and field support.
-3. Switch between Meraki and self-hosted UniFi to see which administrative changes could be investigated in Sentinel.
+2. Simulate a field tag on the corporate firewall. Compare expected access with actual grants and correct the mismatch without removing local support.
+3. Explore the firewall baseline and the handoff between security, network engineering and field support.
+4. Switch between Meraki and self-hosted UniFi to see which administrative changes could be investigated in Sentinel.
 
 ## My role
 
 I created Meraki firewall templates and built API tooling for centralized administrative logging. I also operated and helped troubleshoot my manager’s Cisco AnyConnect provisioning script. Network engineering completed VPN setup and later expanded the security policies. Security retained access primarily for audits.
 
 ## Technical evidence
+
+[Review the PowerShell audit](src/AccessReview.ps1) · [Inspect the eight tests](tests/AccessReview.Tests.ps1) · [Run the offline lab](Engineering.md)
 
 | Area | What the walkthrough shows |
 | --- | --- |

@@ -1,0 +1,62 @@
+{
+  "approvedSites": [
+    "north"
+  ],
+  "sites": [
+    {
+      "id": "north",
+      "type": "field",
+      "tags": [
+        "support-north"
+      ]
+    },
+    {
+      "id": "hq",
+      "type": "corporate",
+      "tags": [
+        "corporate"
+      ]
+    },
+    {
+      "id": "south",
+      "type": "field",
+      "tags": [
+        "support-south"
+      ]
+    }
+  ],
+  "before": {
+    "orgAdmin": true,
+    "tags": [],
+    "direct": []
+  },
+  "after": {
+    "orgAdmin": false,
+    "tags": [
+      "support-north"
+    ],
+    "direct": []
+  },
+  "baseline": {
+    "guestIsolation": true,
+    "segmentation": true,
+    "threatProtection": true,
+    "adminLogging": true
+  },
+  "changes": [
+    {
+      "time": "09:04",
+      "site": "north",
+      "role": "field-support",
+      "action": "Firewall change",
+      "ticket": "LAB-042"
+    },
+    {
+      "time": "10:02",
+      "site": "hq",
+      "role": "field-support",
+      "action": "Firewall change",
+      "ticket": null
+    }
+  ]
+}
